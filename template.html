@@ -209,6 +209,7 @@ textarea{width:100%;min-height:90px;font:inherit;font-size:16px;padding:10px 12p
 <script>
 {
 const D=/*DATA*/null;
+const SUB='https://t.me/im_pm_nik_bot', SUBPRICE='690 ₽ за 2 недели', TRAINER='https://t.me/i_am_pm_trainer_bot', CHANNEL='https://t.me/chepoplanam', YOUTUBE='https://www.youtube.com/@nikon_bruh';
 const TG='https://t.me/Nikon_Bruh', SITE='https://nikonov28.tilda.ws', BUY=SITE+'/#rec2489773421', CALL=TG+'?text='+encodeURIComponent('Привет! Хочу записаться на бесплатный созвон по курсу');
 const STATUSES=['Бэклог','В работе','На проверке','Готово'];
 const EPCOL={'PM-5':['#efe9ff','#5b3df5'],'PM-6':['#e3f1ff','#1f6fd1'],'PM-7':['#fff0e0','#b55a00'],'PM-8':['#e5f7ee','#1d7a4a'],'PM-9':['#ffe8f1','#c0306b'],'PM-10':['#eef1f4','#4b5563']};
@@ -227,6 +228,12 @@ const pl=(n,f)=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?f[0]:a>=2&&a<=
 const canEmbed=/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname);
 const LOCK='<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
 const PAGE='<svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 1.8h5l3 3v9.4H4z"/><path d="M9 1.8v3h3"/></svg>';
+
+const LINKS=[
+ ['Тренажер собеседований','350+ вопросов с PM-собесов, ответы разбирает ИИ. 20 ответов бесплатно',TRAINER,'trainer'],
+ ['Канал «Чё по планам?»','Разборы собесов, поиск работы и жизнь проджекта в Бразилии',CHANNEL,'channel'],
+ ['YouTube','Уроки, поиск работы и автоотклики',YOUTUBE,'youtube'],
+ ['Сайт курса','Программа, результаты учеников и все тарифы',SITE,'site']];
 
 // lessons index
 const ALL=[];D.modules.forEach(m=>{m.lessons.forEach(l=>ALL.push({...l,mod:m}));});
@@ -296,7 +303,9 @@ function viewHome(){
  <h2 class="h2">Открытые уроки</h2><p class="sub">По одному уроку из каждого модуля, чтобы было видно весь путь от старта проекта до коммуникаций в команде${doneN?`. Пройдено ${doneN} из ${OPENS.length}`:''}</p>
  <div class="cards">${cards}</div>
  <h2 class="h2">Что внутри курса</h2><p class="sub">Весь курс это один сквозной проект: запуск MVP маркетплейса</p>
- <div class="mods">${mods}</div></div>`,'wide');
+ <div class="mods">${mods}</div>
+ <h2 class="h2" style="margin-top:34px">Что есть еще</h2><p class="sub">Бесплатное, чтобы готовиться и следить за новым</p>
+ <div class="cards">${LINKS.map(([t,d,u,g])=>`<a class="lcard" href="${u}" target="_blank" rel="noopener" data-goal="link_click" data-place="${g}"><b>${t}</b><span class="note">${d}</span></a>`).join('')}</div></div>`,'wide');
  bindTree('');}
 
 function viewLesson(n){
@@ -348,7 +357,7 @@ function viewLocked(mod,title,cur){
  <div class="lockwall"><div class="ghost"><div style="aspect-ratio:16/9;height:auto;border-radius:14px"></div>${'<div style="width:92%"></div><div></div><div style="width:76%"></div><div style="width:84%"></div><div style="width:60%"></div>'.repeat(3)}</div>
  <div class="lockcard"><div class="big">${LOCK.replace('class="ico"','width="26" height="26"')}</div><h2 style="margin:0 0 4px;font-size:22px">Этот урок открыт на курсе</h2>
  <p>${openHere.length?`В этом модуле в демо можно пройти урок ${openHere.map(l=>`<a href="#${slug(l.n)}">${l.n}</a>`).join(', ')}`:'В демо открыты уроки '+OPENS.map(l=>`<a href="#${slug(l.n)}">${l.n}</a>`).join(', ')}. Весь учебник и задания открываются на курсе. Если сомневаешься, подойдет ли он тебе, запишись на бесплатный созвон на 15 минут</p>
- <div class="row"><a class="btn primary" href="${BUY}" data-goal="buy_click" data-place="locked_lesson">Купить доступ за 20 000 ₽</a><a class="btn" href="${CALL}" data-goal="call_click" data-place="locked_lesson">Записаться на созвон</a></div></div></div></article>`,'wide');
+ <div class="row"><a class="btn primary" href="${SUB}" data-goal="sub_click" data-place="locked_lesson">Открыть курс, ${SUBPRICE}</a><a class="btn" href="${CALL}" data-goal="call_click" data-place="locked_lesson">Записаться на созвон</a></div></div></div></article>`,'wide');
  bindTree(cur);window.scrollTo(0,0)}
 
 // board
@@ -390,18 +399,18 @@ function closeModal(){ov.classList.remove('show');if(location.hash.startsWith('#
 ov.addEventListener('click',e=>{if(e.target===ov)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('show'))closeModal()});
 function ctaModal(){openModal(`<div class="dmain"><div class="buy">
- <small>Тариф «Самостоятельный»</small><h2>Полный доступ к курсу</h2>
- <div class="price">20 000 ₽</div>
- <ul class="incl"><li>Вся программа курса в записи: ${pl(ALL.length,UR)} в 6 модулях</li><li>Практические задания и материалы сквозного проекта</li><li>Общий чат учеников</li><li>Доступ к обновлениям программы</li></ul>
- <p class="note">Если в первые 7 дней поймешь, что курс не подходит, верну деньги</p>
- <div class="row" style="justify-content:flex-start"><a class="cta" href="${BUY}" style="text-decoration:none" data-goal="buy_click" data-place="modal">Купить за 20 000 ₽</a><a class="btn" href="${CALL}" data-goal="call_click" data-place="modal">Записаться на бесплатный созвон</a></div>
- <p class="note" style="margin-top:14px">Нужна проверка заданий, разбор резюме и тренировочные собеседования: тарифы «С поддержкой» и «Менторство» <a href="${BUY}" data-goal="tariffs_click" data-place="modal">на сайте курса</a></p></div></div>`,true)}
+ <small>Подписка</small><h2>Полный доступ к курсу</h2>
+ <div class="price">${SUBPRICE}</div>
+ <ul class="incl"><li>${pl(ALL.length,UR)} в 6 модулях, открываются по одному</li><li>${pl(D.issues.length,['задание','задания','заданий'])} с проверкой ИИ</li><li>Симулятор работы проджекта в Telegram</li><li>Модуль про резюме после курса</li></ul>
+ <p class="note">Автосписаний нет, продлеваешь сам. Оплата и вход через бота курса</p>
+ <div class="row" style="justify-content:flex-start"><a class="cta" href="${SUB}" style="text-decoration:none" data-goal="sub_click" data-place="modal">Открыть полный доступ</a><a class="btn" href="${CALL}" data-goal="call_click" data-place="modal">Записаться на бесплатный созвон</a></div>
+ <p class="note" style="margin-top:14px">Хочешь весь курс сразу или с моей проверкой, резюме и тренировочными собеседованиями: тарифы от 20 000 ₽ <a href="${BUY}" data-goal="tariffs_click" data-place="modal">на сайте курса</a></p></div></div>`,true)}
 function openIssue(k){
  const i=D.issues.find(x=>x.key===k);if(!i)return;
  const m=epicOf(i.epic);
  if(!issueOpen(k)){openModal(`<div class="dmain"><div class="crumbs">${esc(m.title)} / ${k}</div><h2 style="margin:0 0 10px;font-size:24px">${esc(i.title)}</h2>
   <div class="lockwall"><div class="ghost">${'<div style="width:90%"></div><div></div><div style="width:70%"></div>'.repeat(3)}</div>
-  <div class="lockcard" style="inset:10px 0 auto"><div class="big">${LOCK.replace('class="ico"','width="26" height="26"')}</div><b>Задание доступно на курсе</b><p>В демо открыты задачи ${Object.keys(D.tasks).map(t=>`<a href="#issue-${t.toLowerCase()}">${t}</a>`).join(', ')}</p><div class="row"><a class="btn primary" href="${BUY}" data-goal="buy_click" data-place="locked_task">Купить доступ за 20 000 ₽</a><a class="btn" href="${CALL}" data-goal="call_click" data-place="locked_task">Записаться на созвон</a></div></div></div><div style="height:230px"></div></div>`,true);track('task_locked',{task:k});return}
+  <div class="lockcard" style="inset:10px 0 auto"><div class="big">${LOCK.replace('class="ico"','width="26" height="26"')}</div><b>Задание доступно на курсе</b><p>В демо открыты задачи ${Object.keys(D.tasks).map(t=>`<a href="#issue-${t.toLowerCase()}">${t}</a>`).join(', ')}</p><div class="row"><a class="btn primary" href="${SUB}" data-goal="sub_click" data-place="locked_task">Открыть курс, ${SUBPRICE}</a><a class="btn" href="${CALL}" data-goal="call_click" data-place="locked_task">Записаться на созвон</a></div></div></div><div style="height:230px"></div></div>`,true);track('task_locked',{task:k});return}
  const t=D.tasks[k],les=ALL.find(l=>l.n===t.lesson),s=statusOf(k);
  if(!openIssue.re)track('task_open',{task:k});openIssue.re=false;
  const coms=(store.comments[k]||[]).map(c=>`<div class="com"><small>Ты · ${esc(c.at)}</small><div>${esc(c.text).replace(/\n/g,'<br>')}</div></div>`).join('');
